@@ -11,8 +11,6 @@ from PIL import Image
 
 def load_image(path: str) -> Image.Image:
     img = Image.open(path).convert("RGB")
-    if img.height != 8:
-        raise ValueError(f"Image must be exactly 8 pixels tall, got {img.height}")
     return img
 
 
@@ -21,7 +19,7 @@ def encode_columns(img: Image.Image) -> list[int]:
     bytes_out = []
     for x in range(img.width):
         byte = 0
-        for y in range(8):
+        for y in range(img.height):
             r, g, b = img.getpixel((x, y))
             # Treat dark pixels as 1, light pixels as 0
             is_set = 1 if (r + g + b) < 384 else 0
@@ -30,14 +28,27 @@ def encode_columns(img: Image.Image) -> list[int]:
     return bytes_out
 
 
-def format_cpp_array(data: list[int], columns_per_line: int = 5) -> str:
-    hex_values = [f"0x{b:02X}" for b in data]
+def format_cpp_array(data: list[int], bits_per_col, columns_per_line: int = 5) -> str:
+    type = ""
+    hex_values = []
+    if bits_per_col == 8:
+        type = "uint8_t"
+        hex_values = [f"0x{b:02X}" for b in data]
+    elif bits_per_col == 16:
+        type = "uint16_t"
+        hex_values = [f"0x{b:04X}" for b in data]
+    else:
+        exit("AAA")
+    
     lines = []
     for i in range(0, len(hex_values), columns_per_line):
         chunk = hex_values[i : i + columns_per_line]
         lines.append("    " + ", ".join(chunk))
     inner = ",\n".join(lines)
-    return f"static constexpr uint8_t gArray[] = {{\n{inner}\n}};"
+
+
+    
+    return f"static constexpr {type} gArray[] = {{\n{inner}\n}};"
 
 
 def main():
@@ -53,7 +64,7 @@ def main():
 
     img = load_image(image_path)
     data = encode_columns(img)
-    print(format_cpp_array(data))
+    print(format_cpp_array(data, img.height, int(img.width / 94)))
 
 
 if __name__ == "__main__":

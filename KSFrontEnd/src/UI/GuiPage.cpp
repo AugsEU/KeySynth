@@ -132,7 +132,7 @@ ElemId GuiPage::CreateLabel(uint16_t x, uint16_t y, const char* text)
 	AUG_ASSERT(newLabel, "ElemCreate");
 
 	newLabel->mString = text;
-	newLabel->mTextSize = 2;
+	newLabel->mTextSize = DEFAULT_FONT_SIZE;
 	newLabel->mTextColor = gGuiColorPrimary;
 	newLabel->mHighlightColor = gGuiColorHighlight;
 
@@ -146,7 +146,7 @@ ElemId GuiPage::CreateCounterLabel(uint16_t x, uint16_t y, const char* text)
 	AUG_ASSERT(newCounter, "ElemCreate");
 
 	newCounter->mString = text;
-	newCounter->mTextSize = 2;
+	newCounter->mTextSize = DEFAULT_FONT_SIZE;
 	newCounter->mTextColor = gGuiColorPrimary;
 	newCounter->mHighlightColor = gGuiColorHighlight;
 
