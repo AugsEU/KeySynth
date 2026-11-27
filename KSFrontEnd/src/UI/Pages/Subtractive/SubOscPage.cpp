@@ -45,19 +45,19 @@ void SubOscPage::OnOpen(GuiPageType openType)
 		mOscNum = 1;
 		GetElement<GuiLabel>(mOscNumLbl)->mString = OSCILLATOR_1_STRING;
 
-		LoadSubValueToLabel(mWaveTypeClb, SubParameter::DcoWaveType1);
-		LoadSubValueToLabel(mTuneClb, SubParameter::DcoTune1);
-		LoadSubValueToLabel(mVolClb, SubParameter::DcoVol1);
-		LoadSubValueToLabel(mWaveShapeClb, SubParameter::DcoWs1);
+		LoadSubValueToCounter(mWaveTypeClb, SubParameter::DcoWaveType1);
+		LoadSubValueToCounter(mTuneClb, SubParameter::DcoTune1);
+		LoadSubValueToCounter(mVolClb, SubParameter::DcoVol1);
+		LoadSubValueToCounter(mWaveShapeClb, SubParameter::DcoWs1);
 		break;
 	case GuiPageType::SubOsc2:
 		mOscNum = 2;
 		GetElement<GuiLabel>(mOscNumLbl)->mString = OSCILLATOR_2_STRING;
 
-		LoadSubValueToLabel(mWaveTypeClb, SubParameter::DcoWaveType2);
-		LoadSubValueToLabel(mTuneClb, SubParameter::DcoTune2);
-		LoadSubValueToLabel(mVolClb, SubParameter::DcoVol2);
-		LoadSubValueToLabel(mWaveShapeClb, SubParameter::DcoWs2);
+		LoadSubValueToCounter(mWaveTypeClb, SubParameter::DcoWaveType2);
+		LoadSubValueToCounter(mTuneClb, SubParameter::DcoTune2);
+		LoadSubValueToCounter(mVolClb, SubParameter::DcoVol2);
+		LoadSubValueToCounter(mWaveShapeClb, SubParameter::DcoWs2);
 		break;
 	default:
 		break;

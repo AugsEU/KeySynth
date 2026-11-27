@@ -60,18 +60,18 @@ void SubLfoPage::OnOpen(GuiPageType openType)
 	
 	SelectElem(mRateClb);
 
-	LoadSubValueToLabel(mRateClb, SubParameter::LfoRate);
-	LoadSubValueToLabel(mWaveTypeClb, SubParameter::LfoWaveType);
-	LoadSubValueToLabel(mAttackClb, SubParameter::LfoAttack);
-	LoadSubValueToLabel(mWobbleClb, SubParameter::LfoWobble);
-	LoadSubValueToLabel(mOsc1TuneClb, SubParameter::LfoOsc1Tune);
-	LoadSubValueToLabel(mOsc1VolClb, SubParameter::LfoOsc1Volume);
-	LoadSubValueToLabel(mOsc1ShapeClb, SubParameter::LfoOsc1Shape);
-	LoadSubValueToLabel(mOsc2TuneClb, SubParameter::LfoOsc2Tune);
-	LoadSubValueToLabel(mOsc2VolClb, SubParameter::LfoOsc2Volume);
-	LoadSubValueToLabel(mOsc2ShapeClb, SubParameter::LfoOsc2Shape);
-	LoadSubValueToLabel(mCutoffClb, SubParameter::LfoVcfCutoff);
-	LoadSubValueToLabel(mResonanceClb, SubParameter::VcfRes);
+	LoadSubValueToCounter(mRateClb, SubParameter::LfoRate);
+	LoadSubValueToCounter(mWaveTypeClb, SubParameter::LfoWaveType);
+	LoadSubValueToCounter(mAttackClb, SubParameter::LfoAttack);
+	LoadSubValueToCounter(mWobbleClb, SubParameter::LfoWobble);
+	LoadSubValueToCounter(mOsc1TuneClb, SubParameter::LfoOsc1Tune);
+	LoadSubValueToCounter(mOsc1VolClb, SubParameter::LfoOsc1Volume);
+	LoadSubValueToCounter(mOsc1ShapeClb, SubParameter::LfoOsc1Shape);
+	LoadSubValueToCounter(mOsc2TuneClb, SubParameter::LfoOsc2Tune);
+	LoadSubValueToCounter(mOsc2VolClb, SubParameter::LfoOsc2Volume);
+	LoadSubValueToCounter(mOsc2ShapeClb, SubParameter::LfoOsc2Shape);
+	LoadSubValueToCounter(mCutoffClb, SubParameter::LfoVcfCutoff);
+	LoadSubValueToCounter(mResonanceClb, SubParameter::VcfRes);
 }
 
 void SubLfoPage::Update()

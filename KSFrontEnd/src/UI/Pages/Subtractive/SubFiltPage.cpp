@@ -34,10 +34,10 @@ void SubFiltPage::OnOpen(GuiPageType openType)
 
 	SelectElem(mCutoffClb);
 
-	LoadSubValueToLabel(mCutoffClb, SubParameter::VcfCutoff);
-	LoadSubValueToLabel(mResonanceClb, SubParameter::VcfRes);
-	LoadSubValueToLabel(mModeClb, SubParameter::VcfMode);
-	LoadSubValueToLabel(mFollowClb, SubParameter::VcfFollow);
+	LoadSubValueToCounter(mCutoffClb, SubParameter::VcfCutoff);
+	LoadSubValueToCounter(mResonanceClb, SubParameter::VcfRes);
+	LoadSubValueToCounter(mModeClb, SubParameter::VcfMode);
+	LoadSubValueToCounter(mFollowClb, SubParameter::VcfFollow);
 }
 
 void SubFiltPage::Update()

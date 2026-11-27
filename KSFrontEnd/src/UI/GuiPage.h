@@ -97,7 +97,7 @@ public:
 	T* GetElement(ElemId id)
 	{
 		if(id == EMPTY_ID) return nullptr;
-		return static_cast<T*>(mElements[id]);
+		return mElements.GetAs<T>(id);
 	}
 
 	/// @brief Get element base class pointer

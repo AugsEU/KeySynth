@@ -164,10 +164,8 @@ ElemId GuiPage::CreateOptionLabel(uint16_t x, uint16_t y, const char* text, cons
 	newOption->mTextColor = gGuiColorPrimary;
 	newOption->mHighlightColor = gGuiColorHighlight;
 
-	newOption->Speak(0);
-	AUG_LOG("Num opt %p %d ", options, numOptions);
 	newOption->SetOptions(options, numOptions);
-	newOption->Speak(1);
+
 
 	return (uint8_t)(mElements.size()-1);
 }

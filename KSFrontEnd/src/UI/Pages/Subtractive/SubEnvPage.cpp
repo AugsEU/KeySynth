@@ -51,19 +51,19 @@ void SubEnvPage::OnOpen(GuiPageType openType)
 		mOscNum = 1;
 		GetElement<GuiLabel>(mEnvNumLbl)->mString = ENVELOPE_1_STRING;
 
-		LoadSubValueToLabel(mAttackClb, SubParameter::EnvAttack1);
-		LoadSubValueToLabel(mDecayClb, SubParameter::EnvDecay1);
-		LoadSubValueToLabel(mSustainClb, SubParameter::EnvSustain1);
-		LoadSubValueToLabel(mReleaseClb, SubParameter::EnvRelease1);
+		LoadSubValueToCounter(mAttackClb, SubParameter::EnvAttack1);
+		LoadSubValueToCounter(mDecayClb, SubParameter::EnvDecay1);
+		LoadSubValueToCounter(mSustainClb, SubParameter::EnvSustain1);
+		LoadSubValueToCounter(mReleaseClb, SubParameter::EnvRelease1);
 		break;
 	case GuiPageType::SubEnv2:
 		mOscNum = 2;
 		GetElement<GuiLabel>(mEnvNumLbl)->mString = ENVELOPE_2_STRING;
 
-		LoadSubValueToLabel(mAttackClb, SubParameter::EnvAttack2);
-		LoadSubValueToLabel(mDecayClb, SubParameter::EnvDecay2);
-		LoadSubValueToLabel(mSustainClb, SubParameter::EnvSustain2);
-		LoadSubValueToLabel(mReleaseClb, SubParameter::EnvRelease2);
+		LoadSubValueToCounter(mAttackClb, SubParameter::EnvAttack2);
+		LoadSubValueToCounter(mDecayClb, SubParameter::EnvDecay2);
+		LoadSubValueToCounter(mSustainClb, SubParameter::EnvSustain2);
+		LoadSubValueToCounter(mReleaseClb, SubParameter::EnvRelease2);
 		break;
 	default:
 		break;

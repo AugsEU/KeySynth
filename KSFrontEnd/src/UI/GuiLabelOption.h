@@ -20,11 +20,11 @@ class GuiLabelOption final : public GuiElement
 public:
 	GuiLabelOption(uint16_t x, uint16_t y) : GuiElement(x, y) {}
 	void SetOptions(const char** options, int numOptions);
+	inline int GetNumOptions() { return mNumOptions; }
 
 	void Draw(bool selected) final;
 	bool OnKeyPress(uint8_t keycode) final;
 
-	inline void Speak(int num) { AUG_LOG("[%d] O=%p N=%d", num, mOptions, mNumOptions); }
 	// Style
 	const char* mLabel = "";
 	uint16_t mTabSpacing = 8;

@@ -42,8 +42,6 @@ SubGeneralPage::SubGeneralPage()
 	LinkUpDown(mDriveId, mTuningId);
 	LinkUpDown(mTuningId, mPresetClb);
 	LinkUpDown(mPresetClb, mGainId);
-
-	GetElement<GuiLabelOption>(mTuningId)->Speak(2);
 }
 
 /// @brief Called once on opening
@@ -55,12 +53,9 @@ void SubGeneralPage::OnOpen(GuiPageType openType)
 
 	SelectElem(mTuningId);
 
-	LoadSubValueToLabel(mTuningId, SubParameter::Tuning);
-	LoadSubValueToLabel(mDriveId, SubParameter::Drive);
-	LoadSubValueToLabel(mGainId, SubParameter::Gain);
-
-	
-	GetElement<GuiLabelOption>(mTuningId)->Speak(3);
+	LoadSubValueToOption(mTuningId, SubParameter::Tuning);
+	LoadSubValueToCounter(mDriveId, SubParameter::Drive);
+	LoadSubValueToCounter(mGainId, SubParameter::Gain);
 }
 
 /// @brief Called when updating a frame
@@ -70,7 +65,7 @@ void SubGeneralPage::Update()
 
 	GuiPage::Update();
 
-	SEND_COUNTER_TO_SYNTH(mTuningId, SubParameter::Tuning);
+	SEND_OPTION_TO_SYNTH(mTuningId, SubParameter::Tuning);
 	SEND_COUNTER_TO_SYNTH(mDriveId, SubParameter::Drive);
 	SEND_COUNTER_TO_SYNTH(mGainId, SubParameter::Gain);
 

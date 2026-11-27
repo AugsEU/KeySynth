@@ -33,10 +33,10 @@ void SubDelayPage::OnOpen(GuiPageType openType)
 
 	SelectElem(mTimeClb);
 
-	LoadSubValueToLabel(mTimeClb, SubParameter::DelayTime);
-	LoadSubValueToLabel(mFeedbackClb, SubParameter::DelayFeedback);
-	LoadSubValueToLabel(mShearClb, SubParameter::DelayShear);
-	LoadSubValueToLabel(mModeClb, SubParameter::DelayMode);
+	LoadSubValueToCounter(mTimeClb, SubParameter::DelayTime);
+	LoadSubValueToCounter(mFeedbackClb, SubParameter::DelayFeedback);
+	LoadSubValueToCounter(mShearClb, SubParameter::DelayShear);
+	LoadSubValueToCounter(mModeClb, SubParameter::DelayMode);
 }
 
 void SubDelayPage::Update()
