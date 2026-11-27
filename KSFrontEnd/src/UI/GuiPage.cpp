@@ -15,8 +15,8 @@
 
 void GuiPage::Update()
 {
-	uTimeMs start = millis();
-	uTimeMs delta = start - mPrevUpdate;
+	AugCLib::uTimeMs start = millis();
+	AugCLib::uTimeMs delta = start - mPrevUpdate;
 
 	if(delta == 0)
 	{
@@ -145,10 +145,29 @@ ElemId GuiPage::CreateCounterLabel(uint16_t x, uint16_t y, const char* text)
 		mElements.push_back<GuiLabelCounter>(x , y);
 	AUG_ASSERT(newCounter, "ElemCreate");
 
-	newCounter->mString = text;
+	newCounter->mLabel = text;
 	newCounter->mTextSize = DEFAULT_FONT_SIZE;
 	newCounter->mTextColor = gGuiColorPrimary;
 	newCounter->mHighlightColor = gGuiColorHighlight;
+
+	return (uint8_t)(mElements.size()-1);
+}
+
+ElemId GuiPage::CreateOptionLabel(uint16_t x, uint16_t y, const char* text, const char** options, int numOptions)
+{
+	GuiLabelOption* newOption =
+		mElements.push_back<GuiLabelOption>(x , y);
+	AUG_ASSERT(newOption, "ElemCreate");
+
+	newOption->mLabel = text;
+	newOption->mTextSize = DEFAULT_FONT_SIZE;
+	newOption->mTextColor = gGuiColorPrimary;
+	newOption->mHighlightColor = gGuiColorHighlight;
+
+	newOption->Speak(0);
+	AUG_LOG("Num opt %p %d ", options, numOptions);
+	newOption->SetOptions(options, numOptions);
+	newOption->Speak(1);
 
 	return (uint8_t)(mElements.size()-1);
 }

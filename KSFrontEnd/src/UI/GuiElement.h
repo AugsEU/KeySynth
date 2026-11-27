@@ -35,7 +35,7 @@ public:
 	/// @brief Update animations and dynamic elements
 	/// @param dt Delta time
 	/// @param selected Is this selected?
-	virtual void Update(uTimeMs dt, bool selected) {};
+	virtual void Update(AugCLib::uTimeMs dt, bool selected) {};
 
 	/// @brief Called whenever a key is pressed
 	/// @param keycode Key code pressed

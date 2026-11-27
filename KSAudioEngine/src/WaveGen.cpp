@@ -6,7 +6,7 @@
 #include <arm_math.h>
 
 #include "AugCSynth.h"
-#include "ProfileScope.h"
+#include "AugProfileScope.h"
 
 
 // ============================================================================

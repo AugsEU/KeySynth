@@ -3,13 +3,13 @@
 // ============================================================================
 #include "GuiLabelCounter.h"
 #include <Screen\ScreenDisplay.h>
-#include "Lib/AugMath.h"
+#include "AugMath.h"
 
 // ============================================================================
 // GuiLabelCounter
 // ============================================================================
 
-void GuiLabelCounter::Update(uTimeMs dt, bool selected)
+void GuiLabelCounter::Update(AugCLib::uTimeMs dt, bool selected)
 {
 	if(!selected)
 	{
@@ -24,11 +24,23 @@ void GuiLabelCounter::Draw(bool selected)
 	screen.SetTextColor(selected ? mHighlightColor : mTextColor);
 	screen.SetTextSize(mTextSize);
 
-	// Hack: add space at the end to deal with changing numbers
-	char strBuf[64];
-	snprintf(strBuf, KS_ARRAY_SIZE(strBuf), "%s <%d> ", mString, mValue);
+	std::array<char, kStrBufSize> buf;
+	GenerateText(buf);
 
-	screen.DrawText(strBuf, ILI9341_BLACK);
+	uint16_t clearLen = 0;
+	clearLen += std::max((uint16_t)strlen(mLabel), mTabSpacing) + 1;
+	clearLen += 2; // <>
+	if(mMinValue < 0)
+	{
+		clearLen += std::max(AugCLib::NumDigits(mMaxValue), AugCLib::NumDigits(mMinValue)+1);
+	}
+	else
+	{
+		clearLen += AugCLib::NumDigits(mMaxValue);
+	}
+
+	screen.ClearTextArea(clearLen, gGuiColorBackground);
+	screen.DrawText(buf.data(), gGuiColorBackground);
 }
 
 
@@ -59,6 +71,39 @@ bool GuiLabelCounter::OnKeyPress(uint8_t keycode)
 	}
 
 	return false;
+}
+
+
+// ============================================================================
+// Private
+// ============================================================================
+
+void GuiLabelCounter::GenerateText(std::array<char, kStrBufSize>& buf)
+{
+	uint8_t cursor = 0;
+
+	// Step 1: label
+	while(mLabel[cursor] != '\0')
+	{
+		buf[cursor] = mLabel[cursor];
+		cursor++;
+		if(cursor + 1 >= (uint8_t)buf.size()) goto textEnd;
+	}
+
+	// Step 2: pad to tab
+	while(cursor < mTabSpacing)
+	{
+		buf[cursor] = ' ';
+		cursor++;
+		if(cursor + 1 >= (uint8_t)buf.size()) goto textEnd;
+	}
+
+	// Step 3: draw number
+	snprintf(buf.data() + cursor, buf.size() - cursor, " <%d>", mValue);
+	return;
+
+	textEnd:
+	buf[cursor] = '\0';
 }
 
 bool GuiLabelCounter::HandleNumpadInput(uint8_t keycode)
@@ -121,7 +166,7 @@ void GuiLabelCounter::AddNumpadInput(uint8_t nextDigit)
 		mWriteCursor++;
 	}
 
-	uint8_t maxDigits = NumDigits(mMaxValue);
+	uint8_t maxDigits = AugCLib::NumDigits(mMaxValue);
 
 	if(maxDigits == mWriteCursor)
 	{

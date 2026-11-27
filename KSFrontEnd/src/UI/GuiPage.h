@@ -6,7 +6,7 @@
 // ============================================================================
 // Include
 // ============================================================================
-#include <Lib\VariantVector.h>
+#include <AugVariantVector.h>
 
 #include "GuiElement.h"
 #include "GuiElementSize.h"
@@ -144,9 +144,12 @@ public:
 	/// @brief Create counter label with default styling
 	ElemId CreateCounterLabel(uint16_t x, uint16_t y, const char* text);
 
+	/// @brief Create option label with default syling
+	ElemId CreateOptionLabel(uint16_t x, uint16_t y, const char* text, const char** options, int numOptions);
+
 protected:
-	VariantVector<GuiElement, ELEMENT_MAX_SIZE, 32> mElements;
-	uTimeMs mPrevUpdate = 0;
+	AugCLib::VariantVector<GuiElement, ELEMENT_MAX_SIZE, 32> mElements;
+	AugCLib::uTimeMs mPrevUpdate = 0;
 private:
 	ElemId mSelectedElem = EMPTY_ID;
 };

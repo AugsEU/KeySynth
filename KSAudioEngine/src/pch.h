@@ -12,5 +12,5 @@
 // Arduino
 #include <Arduino.h>
 
-// Lib
-#include <Shared/Debug.h>
+// AugCLib
+#include <AugDebug.h>

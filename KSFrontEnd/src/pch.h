@@ -8,15 +8,17 @@
 // System
 #include <stdint.h>
 #include <string.h>
+#include <array>
 
 // Arduino
 #include <Arduino.h>
 
-// Lib
-#include "Lib/TimeMs.h"
-#include "Lib/Keycodes.h"
+// AugCLib
+#include "AugDebug.h"
+#include "AugTime.h"
 
-#include "Shared/Debug.h"
+// Lib
+#include "Lib/Keycodes.h"
 
 // ============================================================================
 // Macros

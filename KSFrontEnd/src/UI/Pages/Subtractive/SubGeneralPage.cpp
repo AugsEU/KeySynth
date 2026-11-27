@@ -8,6 +8,13 @@
 #include "Usart/SynthPreset.h"
 
 // ============================================================================
+// Constants
+// ============================================================================
+const char* kTuningOptions[] = { "12 TET", "C Just", "C# Just", "D Just", 
+	"D# Just", "E Just", "F Just", "F# Just", "G Just", "G# Just", "A Just", 
+	"A# Just", "B Just", "24 TET", "5 Circ","Wonky"};
+
+// ============================================================================
 // SubGeneralPage
 // ============================================================================
 
@@ -19,7 +26,7 @@ SubGeneralPage::SubGeneralPage()
 	// Create elems
 	CreateLabel(20, 20, "General");
 
-	mTuningId = CreateCounterLabel(20, 60, SubtractiveParamToString(SubParameter::Tuning));
+	mTuningId = CreateOptionLabel(20, 60, SubtractiveParamToString(SubParameter::Tuning), kTuningOptions, KS_ARRAY_SIZE(kTuningOptions));
 	mDriveId = CreateCounterLabel(20, 80, SubtractiveParamToString(SubParameter::Drive));
 	mGainId = CreateCounterLabel(20, 100, SubtractiveParamToString(SubParameter::Gain));
 	
@@ -35,6 +42,8 @@ SubGeneralPage::SubGeneralPage()
 	LinkUpDown(mDriveId, mTuningId);
 	LinkUpDown(mTuningId, mPresetClb);
 	LinkUpDown(mPresetClb, mGainId);
+
+	GetElement<GuiLabelOption>(mTuningId)->Speak(2);
 }
 
 /// @brief Called once on opening
@@ -49,6 +58,9 @@ void SubGeneralPage::OnOpen(GuiPageType openType)
 	LoadSubValueToLabel(mTuningId, SubParameter::Tuning);
 	LoadSubValueToLabel(mDriveId, SubParameter::Drive);
 	LoadSubValueToLabel(mGainId, SubParameter::Gain);
+
+	
+	GetElement<GuiLabelOption>(mTuningId)->Speak(3);
 }
 
 /// @brief Called when updating a frame
