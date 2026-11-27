@@ -10,3 +10,6 @@
 [submodule "KSAudioEngine/lib/AugCLib"]
 	path = KSAudioEngine/lib/AugCLib
 	url = https://github.com/AugsEU/AugCLib.git
+[submodule "KSFrontEnd/lib/AugCLib"]
+	path = KSFrontEnd/lib/AugCLib
+	url = https://github.com/AugsEU/AugCLib.git
