@@ -30,3 +30,13 @@ void SubEditorPage::LoadSubValueToOption(ElemId id, AugCSynth::Subtractive::SubP
 	
 	pOption->mValue = GetSynthParamValue((size_t)param);
 }
+
+void SubEditorPage::LoadSubValueToSlider(ElemId id, AugCSynth::Subtractive::SubParameter param)
+{
+	auto* pSlider = GetElement<GuiLabelSlider>(id);
+
+	AugCSynth::SynthParamBounds bounds = AugCSynth::Subtractive::GetSubParamBounds(param);
+	pSlider->mMaxValue = bounds.GetMaxValue();
+	pSlider->mMinValue = bounds.GetMinValue();
+	pSlider->mValue = GetSynthParamValue((size_t)param);
+}

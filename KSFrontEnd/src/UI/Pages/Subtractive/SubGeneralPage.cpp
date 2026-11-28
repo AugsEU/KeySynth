@@ -27,7 +27,7 @@ SubGeneralPage::SubGeneralPage()
 	CreateLabel(20, 20, "General");
 
 	mTuningId = CreateOptionLabel(20, 60, SubtractiveParamToString(SubParameter::Tuning), kTuningOptions, KS_ARRAY_SIZE(kTuningOptions));
-	mDriveId = CreateCounterLabel(20, 80, SubtractiveParamToString(SubParameter::Drive));
+	mDriveId = CreateSliderLabel(20, 80, SubtractiveParamToString(SubParameter::Drive));
 	mGainId = CreateCounterLabel(20, 100, SubtractiveParamToString(SubParameter::Gain));
 	
 	mPresetClb = CreateCounterLabel(20, 140, "Preset");
@@ -54,7 +54,7 @@ void SubGeneralPage::OnOpen(GuiPageType openType)
 	SelectElem(mTuningId);
 
 	LoadSubValueToOption(mTuningId, SubParameter::Tuning);
-	LoadSubValueToCounter(mDriveId, SubParameter::Drive);
+	LoadSubValueToSlider(mDriveId, SubParameter::Drive);
 	LoadSubValueToCounter(mGainId, SubParameter::Gain);
 }
 
@@ -66,7 +66,7 @@ void SubGeneralPage::Update()
 	GuiPage::Update();
 
 	SEND_OPTION_TO_SYNTH(mTuningId, SubParameter::Tuning);
-	SEND_COUNTER_TO_SYNTH(mDriveId, SubParameter::Drive);
+	SEND_SLIDER_TO_SYNTH(mDriveId, SubParameter::Drive);
 	SEND_COUNTER_TO_SYNTH(mGainId, SubParameter::Gain);
 
 	auto* presetCounter = GetElement<GuiLabelCounter>(mPresetClb);

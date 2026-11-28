@@ -147,6 +147,9 @@ public:
 	/// @brief Create option label with default syling
 	ElemId CreateOptionLabel(uint16_t x, uint16_t y, const char* text, const char** options, int numOptions);
 
+	/// @brief Create slider label with default styling
+	ElemId CreateSliderLabel(uint16_t x, uint16_t y, const char* text);
+
 protected:
 	AugCLib::VariantVector<GuiElement, ELEMENT_MAX_SIZE, 32> mElements;
 	AugCLib::uTimeMs mPrevUpdate = 0;

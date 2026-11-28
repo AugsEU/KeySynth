@@ -25,6 +25,12 @@
 		SendParamForSubtractive((size_t)param, elem->mValue); \
 	});
 
+#define SEND_SLIDER_TO_SYNTH(id, param) \
+	ON_ELEM_CHANGE(id, GuiLabelSlider, \
+	{ \
+		SendParamForSubtractive((size_t)param, elem->mValue); \
+	});
+
 // ============================================================================
 // SubEditorPage
 // ============================================================================
@@ -40,4 +46,9 @@ protected:
 	/// @param id 
 	/// @param paramNum 
 	void LoadSubValueToOption(ElemId id, AugCSynth::Subtractive::SubParameter param);
+
+	/// @brief Load a subtractive synth param into label
+	/// @param id 
+	/// @param paramNum 
+	void LoadSubValueToSlider(ElemId id, AugCSynth::Subtractive::SubParameter param);
 };

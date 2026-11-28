@@ -169,3 +169,17 @@ ElemId GuiPage::CreateOptionLabel(uint16_t x, uint16_t y, const char* text, cons
 
 	return (uint8_t)(mElements.size()-1);
 }
+
+ElemId GuiPage::CreateSliderLabel(uint16_t x, uint16_t y, const char* text)
+{
+	GuiLabelSlider* newSlider =
+		mElements.push_back<GuiLabelSlider>(x , y);
+	AUG_ASSERT(newSlider, "ElemCreate");
+
+	newSlider->mLabel = text;
+	newSlider->mTextSize = DEFAULT_FONT_SIZE;
+	newSlider->mTextColor = gGuiColorPrimary;
+	newSlider->mHighlightColor = gGuiColorHighlight;
+
+	return (uint8_t)(mElements.size()-1);
+}
